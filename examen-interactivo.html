@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Examen Sinodal Simulado — Sobrecargo / Tripulante de Cabina (AFAC México)</title>
+<style>
+  :root{
+    --navy:#0b2545; --navy2:#13315c; --gold:#c8a14a; --gold2:#e0c372;
+    --bg:#eef2f7; --card:#ffffff; --ok:#1e7d4f; --bad:#b3261e; --muted:#5b6b7f;
+    --line:#d8e0ea;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:#16212e;line-height:1.55}
+  header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:26px 20px;border-bottom:4px solid var(--gold)}
+  header .wrap{max-width:900px;margin:0 auto}
+  header h1{margin:0 0 4px;font-size:1.45rem;letter-spacing:.3px}
+  header p{margin:0;color:#cdd8e6;font-size:.92rem}
+  .badge{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;
+    font-size:.72rem;padding:3px 9px;border-radius:20px;margin-bottom:10px;letter-spacing:.5px}
+  main{max-width:900px;margin:24px auto 60px;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:22px;margin-bottom:18px;box-shadow:0 1px 3px rgba(11,37,69,.06)}
+  .card h2{margin:0 0 6px;color:var(--navy);font-size:1.12rem}
+  .intro ul{margin:10px 0 0;padding-left:20px;color:var(--muted)}
+  .intro li{margin:4px 0}
+  .stats{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0}
+  .stat{flex:1;min-width:120px;background:#f4f7fb;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+  .stat b{display:block;font-size:1.5rem;color:var(--navy)}
+  .stat span{font-size:.78rem;color:var(--muted)}
+  button{cursor:pointer;font:inherit}
+  .btn{background:var(--gold);color:var(--navy);border:none;border-radius:9px;
+    padding:12px 22px;font-weight:700;font-size:1rem;transition:.15s}
+  .btn:hover{background:var(--gold2)}
+  .btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+  .btn.ghost:hover{background:var(--navy);color:#fff}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .secdiv{display:flex;align-items:center;gap:10px;margin:6px 0 14px}
+  .secdiv .tag{background:var(--navy);color:#fff;font-size:.72rem;font-weight:700;
+    padding:4px 10px;border-radius:6px;letter-spacing:.4px}
+  .q{border-bottom:1px solid var(--line);padding:18px 0}
+  .q:last-child{border-bottom:none}
+  .q .num{color:var(--gold);font-weight:800;margin-right:6px}
+  .q .mod{display:inline-block;font-size:.68rem;color:var(--muted);background:#f0f3f8;
+    padding:2px 8px;border-radius:12px;margin-bottom:8px}
+  .q .stem{font-weight:600;margin:0 0 12px}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  label.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);
+    border-radius:9px;padding:10px 12px;cursor:pointer;transition:.12s;background:#fff}
+  label.opt:hover{border-color:var(--gold)}
+  label.opt input{margin-top:3px}
+  label.opt.sel{border-color:var(--navy);background:#f3f7ff}
+  label.opt.correct{border-color:var(--ok);background:#eaf7f0}
+  label.opt.wrong{border-color:var(--bad);background:#fbeceb}
+  .fb{margin-top:10px;font-size:.9rem;padding:10px 12px;border-radius:8px;display:none}
+  .fb.show{display:block}
+  .fb.good{background:#eaf7f0;border-left:4px solid var(--ok)}
+  .fb.bad{background:#fbeceb;border-left:4px solid var(--bad)}
+  .fb .ref{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}
+  .progress{position:sticky;top:0;z-index:5;background:rgba(238,242,247,.95);
+    backdrop-filter:blur(4px);padding:10px 16px;border-bottom:1px solid var(--line);
+    font-size:.85rem;color:var(--muted);display:none}
+  .bar{height:6px;background:#dce4ee;border-radius:4px;overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;background:var(--gold);width:0;transition:.2s}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+  .result{text-align:center}
+  .result .score{font-size:3.4rem;font-weight:800;margin:6px 0}
+  .result .verdict{display:inline-block;font-weight:800;font-size:1.2rem;padding:8px 24px;border-radius:30px;color:#fff}
+  .result .verdict.pass{background:var(--ok)}
+  .result .verdict.fail{background:var(--bad)}
+  table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.88rem}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--navy);font-size:.78rem;text-transform:uppercase;letter-spacing:.4px}
+  .hidden{display:none}
+  footer{max-width:900px;margin:0 auto 40px;padding:0 16px;color:var(--muted);font-size:.78rem}
+  footer a{color:var(--navy2)}
+  .note{font-size:.8rem;color:var(--muted);background:#fff8e8;border:1px solid #efdca5;border-radius:8px;padding:10px 12px;margin-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="badge">AFAC · MÉXICO</span>
+    <h1>Examen Sinodal Simulado — Sobrecargo / Tripulante de Cabina</h1>
+    <p>Reglamentación · Procedimientos operativos y comerciales · Manejo de pasajeros · Seguridad y emergencias</p>
+  </div>
+</header>
+
+<div class="progress" id="progress">
+  <span id="progTxt">0 de 70 contestadas</span>
+  <div class="bar"><i id="progBar"></i></div>
+</div>
+
+<main>
+  <!-- INTRO -->
+  <section id="intro" class="card intro">
+    <h2>Instrucciones</h2>
+    <p>Esta es una <b>simulación de examen sinodal</b> para certificación de sobrecargo (tripulante de cabina de pasajeros) conforme a la estructura de la Agencia Federal de Aviación Civil (AFAC). Incluye dos secciones:</p>
+    <div class="stats">
+      <div class="stat"><b>60</b><span>Reactivos de opción múltiple</span></div>
+      <div class="stat"><b>10</b><span>Casos prácticos</span></div>
+      <div class="stat"><b>8.0</b><span>Calificación mínima aprobatoria</span></div>
+      <div class="stat"><b>~90</b><span>Minutos sugeridos</span></div>
+    </div>
+    <ul>
+      <li>Selecciona una sola respuesta por reactivo.</li>
+      <li>Al finalizar obtendrás tu calificación (0–10), el veredicto y la retroalimentación de cada reactivo con su referencia normativa.</li>
+      <li>Cubre 10 módulos: reglamentación, aeronáutica básica, CRM, seguridad (AVSEC), servicio y manejo de pasajeros, equipos de emergencia, procedimientos de emergencia, primeros auxilios, mercancías peligrosas y fisiología de vuelo.</li>
+    </ul>
+    <div class="note"><b>Aviso:</b> material de práctica con fines de estudio. No sustituye la instrucción formal en una escuela certificada por la AFAC ni los exámenes oficiales. Verifica siempre la edición vigente de la normativa (Ley de Aviación Civil, Anexos OACI 6/17/18, DOC 9284, IATA DGR).</div>
+    <div class="actions" style="margin-top:18px">
+      <button class="btn" onclick="start()">Comenzar examen</button>
+    </div>
+  </section>
+
+  <!-- EXAM -->
+  <section id="exam" class="hidden"></section>
+
+  <div id="submitRow" class="hidden actions" style="justify-content:center;margin:10px 0 40px">
+    <button class="btn" onclick="grade()">Calificar examen</button>
+    <button class="btn ghost" onclick="if(confirm('¿Reiniciar el examen?'))location.reload()">Reiniciar</button>
+  </div>
+
+  <!-- RESULT -->
+  <section id="result" class="card result hidden"></section>
+</main>
+
+<footer>
+  <p><b>Fuentes:</b> Guía de Estudio para examen práctico de Sobrecargos (AFAC); Reglamento para la expedición de permisos, licencias y certificados de capacidad; Ley de Aviación Civil; Anexos OACI 6, 17 y 18; DOC 9284 (Instrucciones Técnicas) e IATA DGR; plan de formación de sobrecargos CIIASA/ASA.</p>
+</footer>
+
+<script>
+/* ===== Banco de reactivos =====
+   tipo: 'op' opción múltiple | 'caso' caso práctico
+   c = índice de la opción correcta (0-3)
+   fb = retroalimentación  | ref = referencia normativa/módulo */
+const BANK = [
+/* ---------- M1 Reglamentación ---------- */
+{m:"M1 · Reglamentación",t:"op",q:"¿Qué autoridad expide la licencia de sobrecargo en México?",o:["La SEP","La AFAC (Agencia Federal de Aviación Civil)","La IATA","La aerolínea contratante"],c:1,fb:"La AFAC es la autoridad aeronáutica que expide y revalida la licencia de sobrecargo.",ref:"Ley de Aviación Civil / Reglamento de licencias"},
+{m:"M1 · Reglamentación",t:"op",q:"¿Cuál es la edad mínima para obtener la licencia de sobrecargo?",o:["16 años","17 años","18 años","21 años"],c:2,fb:"Se requieren 18 años cumplidos, además del curso en escuela certificada y aptitud psicofísica.",ref:"Requisitos de licencia de sobrecargo (Art. 38/80)"},
+{m:"M1 · Reglamentación",t:"op",q:"¿Qué clase de certificado médico aeronáutico requiere un sobrecargo?",o:["Clase 1 (primera)","Clase 2 (segunda)","Clase 3 (tercera)","No requiere certificado médico"],c:2,fb:"El sobrecargo requiere certificado médico de tercera clase, emitido por médico autorizado por la AFAC.",ref:"Certificación médica aeronáutica"},
+{m:"M1 · Reglamentación",t:"op",q:"¿Cuál es la ley que regula la prestación del servicio de transporte aéreo en México?",o:["Ley de Vías Generales de Comunicación","Ley de Aviación Civil","Ley Federal del Trabajo","Ley de Aeropuertos"],c:1,fb:"La Ley de Aviación Civil y su Reglamento rigen la operación del transporte aéreo civil en México.",ref:"Ley de Aviación Civil"},
+{m:"M1 · Reglamentación",t:"op",q:"El Anexo 18 de la OACI trata sobre:",o:["Operación de aeronaves","Seguridad de la aviación","Transporte sin riesgos de mercancías peligrosas por vía aérea","Licencias al personal"],c:2,fb:"El Anexo 18 norma el transporte sin riesgos de mercancías peligrosas; se complementa con el DOC 9284 (Instrucciones Técnicas).",ref:"Anexo 18 OACI"},
+{m:"M1 · Reglamentación",t:"op",q:"El Anexo 17 de la OACI se refiere a:",o:["Mercancías peligrosas","Seguridad: protección contra actos de interferencia ilícita (AVSEC)","Meteorología aeronáutica","Aeródromos"],c:1,fb:"El Anexo 17 establece las normas de seguridad (security/AVSEC) frente a actos de interferencia ilícita.",ref:"Anexo 17 OACI"},
+{m:"M1 · Reglamentación",t:"op",q:"El Anexo 6 de la OACI regula principalmente:",o:["La operación de aeronaves","El medio ambiente","La facilitación","Los servicios de tránsito aéreo"],c:0,fb:"El Anexo 6 (Operación de aeronaves) incluye, entre otros, las obligaciones del explotador con los pasajeros (instrucción sobre equipo de emergencia, cinturones, etc.).",ref:"Anexo 6 OACI, 4.2.12"},
+{m:"M1 · Reglamentación",t:"op",q:"¿Qué organismo internacional emite las normas y métodos recomendados (SARPs) de la aviación civil mundial?",o:["IATA","OACI / ICAO","FAA","EASA"],c:1,fb:"La OACI (Organización de Aviación Civil Internacional) emite los SARPs contenidos en los Anexos al Convenio de Chicago.",ref:"OACI / Convenio de Chicago"},
+
+/* ---------- M2 Aeronáutica básica ---------- */
+{m:"M2 · Aeronáutica básica",t:"op",q:"¿Cuáles son las cuatro fuerzas que actúan sobre una aeronave en vuelo?",o:["Sustentación, peso, empuje y resistencia","Presión, temperatura, viento y altitud","Gravedad, fricción, masa y aceleración","Alabeo, cabeceo, guiñada y arrastre"],c:0,fb:"Las cuatro fuerzas son sustentación (lift), peso (weight), empuje (thrust) y resistencia (drag).",ref:"Aerodinámica básica"},
+{m:"M2 · Aeronáutica básica",t:"op",q:"¿Qué superficie de control gobierna el movimiento de alabeo (roll) de la aeronave?",o:["El timón de dirección","Los alerones","El timón de profundidad","Los flaps"],c:1,fb:"Los alerones controlan el alabeo; el timón de dirección la guiñada y el de profundidad el cabeceo.",ref:"Superficies de control"},
+{m:"M2 · Aeronáutica básica",t:"op",q:"En el alfabeto fonético OACI, la letra «S» corresponde a:",o:["Sugar","Sierra","Santiago","Sword"],c:1,fb:"En el alfabeto fonético OACI: S = Sierra, M = Mike, P = Papa, etc.",ref:"Fraseología / alfabeto fonético OACI"},
+{m:"M2 · Aeronáutica básica",t:"op",q:"¿Qué fenómeno meteorológico representa el mayor riesgo de lesiones para pasajeros y tripulación en cabina?",o:["La niebla","La turbulencia","La lluvia","El viento cruzado en tierra"],c:1,fb:"La turbulencia es la principal causa de lesiones en cabina; por ello el uso del cinturón mientras se está sentado.",ref:"Meteorología aplicada"},
+
+/* ---------- M3 CRM / factores humanos ---------- */
+{m:"M3 · CRM / Factores humanos",t:"op",q:"¿Qué significa CRM en el contexto aeronáutico?",o:["Control de Rutas y Mando","Gestión de Recursos de la Tripulación (Crew Resource Management)","Certificación de Riesgos en Maniobras","Comunicación por Radio Móvil"],c:1,fb:"CRM es la gestión de recursos de la tripulación: comunicación, liderazgo, toma de decisiones y conciencia situacional.",ref:"Factores humanos / CRM"},
+{m:"M3 · CRM / Factores humanos",t:"op",q:"¿Quién es la máxima autoridad a bordo de la aeronave?",o:["El sobrecargo jefe","El comandante / piloto al mando","El despachador de vuelo","El representante de la aerolínea"],c:1,fb:"El comandante (piloto al mando) es la máxima autoridad y responsable de la seguridad de la aeronave, tripulación y pasajeros.",ref:"Cadena de mando"},
+{m:"M3 · CRM / Factores humanos",t:"op",q:"Dentro del CRM, ¿cuál es un pilar para evitar errores por mala coordinación?",o:["La improvisación individual","La comunicación efectiva y la conciencia situacional","El silencio jerárquico","La competencia entre tripulantes"],c:1,fb:"La comunicación efectiva, la conciencia situacional y el trabajo en equipo son pilares del CRM.",ref:"Factores humanos / CRM"},
+{m:"M3 · CRM / Factores humanos",t:"op",q:"Ante un pasajero disruptivo (no violento), el primer paso recomendado es:",o:["Restringirlo físicamente de inmediato","Aplicar comunicación verbal y desescalada, advirtiendo las consecuencias","Ignorarlo durante todo el vuelo","Abrir una salida para desembarcarlo"],c:1,fb:"Se inicia con desescalada verbal y advertencia formal; si persiste se informa al capitán y se aplica el procedimiento de restricción/reporte.",ref:"Manejo de pasajeros disruptivos"},
+{m:"M3 · CRM / Factores humanos",t:"op",q:"¿Qué factor humano se controla mediante las limitaciones de tiempo de servicio y descanso?",o:["La motivación","La fatiga","La estatura","La antigüedad"],c:1,fb:"La fatiga degrada el desempeño y la toma de decisiones; se gestiona con límites de tiempo de servicio y descanso.",ref:"Fatiga / tiempos de servicio"},
+
+/* ---------- M4 AVSEC ---------- */
+{m:"M4 · Seguridad (AVSEC)",t:"op",q:"¿Cuál es un ejemplo de acto de interferencia ilícita?",o:["Un retraso por mantenimiento","El apoderamiento ilícito (secuestro) de una aeronave","Una turbulencia severa","Una sobreventa de boletos"],c:1,fb:"Los actos de interferencia ilícita incluyen secuestro, sabotaje, amenaza de bomba y toma de rehenes.",ref:"Anexo 17 OACI / AVSEC"},
+{m:"M4 · Seguridad (AVSEC)",t:"op",q:"Si se localiza un objeto sospechoso (posible artefacto explosivo) a bordo, el sobrecargo debe:",o:["Tomarlo y arrojarlo por una puerta","No moverlo ni manipularlo, informar al capitán y aplicar el procedimiento establecido","Abrirlo para verificar su contenido","Pedir a los pasajeros que lo revisen"],c:1,fb:"No se manipula el objeto: se informa de inmediato al capitán y se sigue el procedimiento (incluida la ubicación de menor riesgo, LRBL).",ref:"Procedimiento ante amenaza de bomba"},
+{m:"M4 · Seguridad (AVSEC)",t:"op",q:"La inspección de seguridad de pasajeros y equipaje de mano se realiza principalmente:",o:["Dentro de la aeronave en vuelo","En el filtro de seguridad del aeropuerto, antes del abordaje","Durante el desembarque","Solo en vuelos internacionales"],c:1,fb:"La inspección se efectúa en los filtros de seguridad del aeropuerto antes del abordaje; el sobrecargo refuerza la vigilancia a bordo.",ref:"AVSEC / filtros de seguridad"},
+{m:"M4 · Seguridad (AVSEC)",t:"op",q:"El objetivo principal de la seguridad de la aviación (AVSEC) es:",o:["Mejorar la puntualidad","Proteger a la aviación civil contra actos de interferencia ilícita","Reducir el consumo de combustible","Aumentar la venta a bordo"],c:1,fb:"AVSEC protege a la aviación civil contra actos de interferencia ilícita (no confundir con safety / seguridad operacional).",ref:"Anexo 17 OACI"},
+{m:"M4 · Seguridad (AVSEC)",t:"op",q:"Ante una amenaza de bomba comunicada en vuelo, la coordinación correcta es:",o:["El sobrecargo decide aterrizar","Informar de inmediato al capitán, quien coordina con control y autoridades","Avisar por altavoz a todos los pasajeros del detalle","No reportar para no causar pánico"],c:1,fb:"Toda amenaza se reporta de inmediato al capitán, que coordina con los servicios de tránsito aéreo y autoridades en tierra.",ref:"Procedimientos AVSEC"},
+
+/* ---------- M5 Servicio y manejo de pasajeros ---------- */
+{m:"M5 · Servicio / Pasajeros",t:"op",q:"¿Quién dirige el briefing prevuelo de la tripulación de cabina?",o:["El despachador","El sobrecargo jefe (jefe de cabina)","El pasajero de primera fila","El personal de rampa"],c:1,fb:"El sobrecargo jefe dirige el briefing prevuelo: asignación de posiciones, equipo, particularidades del vuelo y coordinación con la cabina de mando.",ref:"Procedimientos operativos"},
+{m:"M5 · Servicio / Pasajeros",t:"op",q:"Durante el despegue y aterrizaje, el equipaje de mano debe estar:",o:["En el regazo del pasajero","En los compartimentos superiores cerrados o debajo del asiento de enfrente","En los pasillos","En las salidas de emergencia"],c:1,fb:"El equipaje debe estibarse en compartimentos superiores cerrados o bajo el asiento delantero, nunca obstruyendo pasillos ni salidas.",ref:"Anexo 6 / equipaje a bordo"},
+{m:"M5 · Servicio / Pasajeros",t:"op",q:"Un pasajero con movilidad reducida (PMR) NO debe ser ubicado en:",o:["Asientos de pasillo","Filas adyacentes a las salidas de emergencia","La parte trasera de la cabina","Asientos con descansabrazos móvil"],c:1,fb:"Los PMR no pueden ocupar filas de salida de emergencia, pues podrían no asistir en una evacuación.",ref:"Atenciones especiales / ABP"},
+{m:"M5 · Servicio / Pasajeros",t:"op",q:"Respecto a un menor no acompañado (UM), la tripulación debe:",o:["Permitirle bajar solo en cualquier escala si lo pide","Mantenerlo bajo custodia y entregarlo únicamente a la persona autorizada y documentada","Sentarlo en la fila de salida de emergencia","Tratarlo como a cualquier adulto"],c:1,fb:"El UM permanece bajo custodia de la aerolínea/tripulación y solo se entrega a la persona autorizada que se identifique conforme al registro.",ref:"Atenciones especiales / UM"},
+{m:"M5 · Servicio / Pasajeros",t:"op",q:"Un pasajero sentado en fila de salida de emergencia (ABP) debe:",o:["Ser menor de edad","Ser apto físicamente y estar dispuesto a ayudar en una evacuación","Viajar con bastón","Estar dormido durante el despegue"],c:1,fb:"En las filas de salida solo van personas aptas y dispuestas a colaborar (Able Bodied Person), mayores de edad y sin limitaciones que lo impidan.",ref:"Filas de salida / ABP"},
+{m:"M5 · Servicio / Pasajeros",t:"op",q:"Antes del despegue, ¿qué debe verificar el sobrecargo en la cabina de pasajeros?",o:["Solo que la película esté lista","Cinturones abrochados, respaldos verticales, mesas plegadas, equipaje estibado y salidas despejadas","Que todos tengan revistas","La temperatura del café"],c:1,fb:"La preparación de cabina incluye cinturones, respaldos verticales, mesas plegadas, persianas/ventanillas según procedimiento, equipaje estibado y salidas despejadas.",ref:"Preparación de cabina"},
+{m:"M5 · Servicio / Pasajeros",t:"op",q:"Conforme al Anexo 6 (4.2.12), el explotador debe asegurarse de que los pasajeros:",o:["Conozcan la ubicación y el uso del equipo de emergencia","Compren alimentos a bordo","Conozcan el nombre del piloto","Apaguen sus celulares todo el vuelo"],c:0,fb:"El explotador asegura que los pasajeros conozcan la ubicación y uso del equipo de emergencia y reciban las instrucciones apropiadas.",ref:"Anexo 6 OACI 4.2.12"},
+{m:"M5 · Servicio / Pasajeros",t:"op",q:"La demostración de seguridad (safety demo) antes del despegue debe incluir:",o:["Solo el uso del cinturón","Cinturón, salidas de emergencia, chaleco salvavidas, mascarilla de oxígeno y tarjeta de instrucciones","El menú del servicio","La biografía de la tripulación"],c:1,fb:"La demostración cubre cinturón, salidas, sistema de flotación/chaleco, oxígeno y la tarjeta de seguridad del asiento.",ref:"Demostración de seguridad"},
+
+/* ---------- M6 Equipos de emergencia ---------- */
+{m:"M6 · Equipos de emergencia",t:"op",q:"¿Para qué sirve el PBE (Protective Breathing Equipment)?",o:["Para servir bebidas calientes","Para proteger las vías respiratorias y la vista al combatir fuego o humo a bordo","Para medir la presión de cabina","Para inflar el chaleco salvavidas"],c:1,fb:"El PBE protege la respiración y los ojos del tripulante mientras combate fuego o humo en cabina.",ref:"Equipo de emergencia / PBE"},
+{m:"M6 · Equipos de emergencia",t:"op",q:"Las siglas ELT corresponden a:",o:["Transmisor Localizador de Emergencia","Equipo Ligero de Transporte","Extintor de Líquidos Tóxicos","Enlace Local de Tripulación"],c:0,fb:"El ELT (Emergency Locator Transmitter) emite una señal para localizar la aeronave tras un accidente.",ref:"Equipo de supervivencia"},
+{m:"M6 · Equipos de emergencia",t:"op",q:"Para un conato de fuego de origen eléctrico/electrónico, el extintor recomendado es:",o:["De agua","De halón (apto para fuego eléctrico, clase C)","De ninguno; se apaga soplando","De espuma orgánica"],c:1,fb:"En fuego eléctrico no se usa agua; se emplea extintor de halón. El agua se reserva para materiales sólidos/combustibles ordinarios ya sin energía.",ref:"Combate de incendios a bordo"},
+{m:"M6 · Equipos de emergencia",t:"op",q:"El chaleco salvavidas debe inflarse:",o:["Antes de abrochar el cinturón","Dentro de la aeronave para verificarlo","Justo al salir de la aeronave, nunca dentro","Solo si el agua está fría"],c:2,fb:"El chaleco se infla al salir de la aeronave: inflado dentro dificulta el movimiento y la evacuación.",ref:"Equipo de flotación"},
+{m:"M6 · Equipos de emergencia",t:"op",q:"Las siglas DEA se refieren a:",o:["Detector de Explosivos Aéreo","Desfibrilador Externo Automático","Dispositivo de Escape Asistido","Depósito de Emergencia de Agua"],c:1,fb:"El DEA (Desfibrilador Externo Automático) se usa en paro cardiaco; analiza el ritmo y aplica descarga si está indicado.",ref:"Equipo médico / DEA"},
+{m:"M6 · Equipos de emergencia",t:"op",q:"Las mascarillas de oxígeno para pasajeros se despliegan automáticamente cuando:",o:["El avión alcanza velocidad de crucero","La cabina pierde presión por encima de una altitud determinada","Se enciende el aviso de cinturones","Hay turbulencia leve"],c:1,fb:"Se despliegan al perderse la presurización por encima de cierta altitud (≈14,000 ft); primero se coloca uno la propia y luego ayuda a otros.",ref:"Sistema de oxígeno"},
+
+/* ---------- M7 Procedimientos de emergencia ---------- */
+{m:"M7 · Procedimientos de emergencia",t:"op",q:"En una despresurización, lo PRIMERO que debe hacer el sobrecargo es:",o:["Ayudar primero a los pasajeros","Colocarse su propia mascarilla de oxígeno y sujetarse","Ir a la cabina de mando","Iniciar el servicio de bebidas"],c:1,fb:"Primero la mascarilla propia: el tiempo útil de conciencia es muy corto. Luego se asiste a los pasajeros y se espera el descenso.",ref:"Despresurización"},
+{m:"M7 · Procedimientos de emergencia",t:"op",q:"El propósito de la posición de impacto (brace position) es:",o:["Verse profesional","Reducir las lesiones por desaceleración en un impacto","Dormir cómodamente","Facilitar el servicio"],c:1,fb:"La posición de impacto reduce el desplazamiento del cuerpo y las lesiones por desaceleración durante un aterrizaje forzoso.",ref:"Emergencias planeadas / brace"},
+{m:"M7 · Procedimientos de emergencia",t:"op",q:"Antes de abrir una salida de emergencia para evacuar, el sobrecargo debe:",o:["Abrirla de inmediato sin mirar","Evaluar las condiciones del exterior (fuego, humo, agua, obstáculos)","Esperar a que lo haga un pasajero","Servir agua primero"],c:1,fb:"Se evalúa el exterior: si hay fuego, humo, agua u obstáculos del lado de la salida, esa salida se bloquea y se redirige el flujo.",ref:"Evacuación"},
+{m:"M7 · Procedimientos de emergencia",t:"op",q:"El estándar de certificación exige evacuar una aeronave en un máximo de:",o:["30 segundos con todas las salidas","90 segundos con la mitad de las salidas disponibles","5 minutos","No hay un tiempo definido"],c:1,fb:"La certificación exige evacuar a ocupantes plenos en 90 segundos usando solo la mitad de las salidas.",ref:"Evacuación / certificación 90 s"},
+{m:"M7 · Procedimientos de emergencia",t:"op",q:"El término «amaraje» (ditching) se refiere a:",o:["Un aterrizaje normal","Un aterrizaje forzoso en el agua","Una maniobra de despegue","Un rodaje en plataforma"],c:1,fb:"El amaraje es un aterrizaje forzoso en agua; se usan chalecos (inflados al salir) y balsas salvavidas.",ref:"Amaraje / supervivencia en agua"},
+{m:"M7 · Procedimientos de emergencia",t:"op",q:"Durante la evacuación, los comandos de viva voz buscan:",o:["Distraer a los pasajeros","Dirigir con voz firme y clara el flujo hacia las salidas seguras y agilizar la salida","Anunciar el menú","Pedir aplausos"],c:1,fb:"Los comandos firmes y repetitivos («¡Abran cinturones! ¡Salgan! ¡Dejen todo!») dirigen y agilizan la evacuación hacia salidas seguras.",ref:"Comandos de evacuación"},
+{m:"M7 · Procedimientos de emergencia",t:"op",q:"Ante humo en cabina, la prioridad de la tripulación es:",o:["Abrir ventanillas","Proteger la respiración (PBE/oxígeno), identificar y combatir la fuente e informar a la cabina de mando","Continuar el servicio","Encender más luces"],c:1,fb:"Se protege la respiración, se localiza y combate la fuente del fuego/humo y se informa de inmediato a la cabina de mando para coordinar descenso/desvío.",ref:"Fuego y humo"},
+{m:"M7 · Procedimientos de emergencia",t:"op",q:"La diferencia principal entre emergencia planeada y no planeada es:",o:["El número de pasajeros","Que en la planeada hay tiempo para preparar cabina y pasajeros; en la no planeada ocurre súbitamente","El color de las luces","El tipo de aeronave"],c:1,fb:"En la planeada existe tiempo para preparar la cabina, instruir a los pasajeros y asignar ABP; la no planeada es súbita y exige reacción inmediata.",ref:"Emergencias planeadas vs. no planeadas"},
+
+/* ---------- M8 Primeros auxilios ---------- */
+{m:"M8 · Primeros auxilios",t:"op",q:"En un adulto CONSCIENTE con obstrucción total de la vía aérea (no puede hablar ni toser), se aplica:",o:["RCP inmediata","La maniobra de Heimlich (compresiones abdominales)","Darle agua","Acostarlo boca abajo"],c:1,fb:"En obstrucción total con paciente consciente se aplica la maniobra de Heimlich hasta liberar la vía aérea o que pierda el conocimiento.",ref:"Obstrucción de vía aérea"},
+{m:"M8 · Primeros auxilios",t:"op",q:"La relación de compresiones y ventilaciones en RCP de adulto es:",o:["15:1","30:2","5:5","10:3"],c:1,fb:"En RCP de adulto la relación es 30 compresiones por 2 ventilaciones.",ref:"RCP"},
+{m:"M8 · Primeros auxilios",t:"op",q:"La frecuencia recomendada de compresiones torácicas en RCP es de:",o:["40 a 60 por minuto","100 a 120 por minuto","160 a 180 por minuto","Lo más rápido posible sin contar"],c:1,fb:"Las compresiones se aplican a un ritmo de 100 a 120 por minuto, permitiendo la reexpansión del tórax.",ref:"RCP"},
+{m:"M8 · Primeros auxilios",t:"op",q:"La posición de recuperación se utiliza en un paciente que:",o:["Está en paro cardiaco","Está inconsciente pero respira con normalidad","Sangra de una arteria","Tiene una fractura de columna"],c:1,fb:"La posición de recuperación (lateral de seguridad) se usa en inconsciente que respira, para mantener la vía aérea permeable.",ref:"Posición de recuperación"},
+{m:"M8 · Primeros auxilios",t:"op",q:"Son signos característicos de estado de shock:",o:["Piel sonrosada y caliente, pulso lento","Palidez, piel fría y sudorosa, pulso rápido y débil","Fiebre alta y tos","Hambre y sed intensas"],c:1,fb:"El shock se manifiesta con palidez, piel fría y húmeda, pulso rápido y débil, y alteración del estado de conciencia.",ref:"Shock"},
+{m:"M8 · Primeros auxilios",t:"op",q:"Ante un pasajero en paro cardiaco y con un DEA disponible, lo correcto es:",o:["Esperar a aterrizar para usarlo","Iniciar RCP de inmediato y aplicar el DEA tan pronto como sea posible","Solo darle agua","Sentarlo y vigilarlo"],c:1,fb:"Se inicia RCP de inmediato y se usa el DEA cuanto antes; la desfibrilación temprana aumenta la supervivencia.",ref:"Cadena de supervivencia / DEA"},
+{m:"M8 · Primeros auxilios",t:"op",q:"Son síntomas de hipoxia:",o:["Euforia, confusión, mareo y coloración azulada (cianosis)","Hambre y bostezos solamente","Aumento de la fuerza muscular","Mejora de la visión"],c:0,fb:"La hipoxia produce euforia, confusión, visión deteriorada, mareo y cianosis; de ahí la urgencia del oxígeno.",ref:"Hipoxia"},
+{m:"M8 · Primeros auxilios",t:"op",q:"Ante un pasajero con dolor opresivo en el pecho (sospecha de infarto), se debe:",o:["Hacerlo caminar para activarse","Mantenerlo en reposo, aflojar la ropa, administrar oxígeno y coordinar atención médica/posible desvío","Darle una bebida alcohólica","Ignorarlo si puede hablar"],c:1,fb:"Reposo, aflojar ropa, oxígeno, tranquilizarlo y coordinar con el capitán la asistencia médica en tierra o el desvío.",ref:"Emergencias médicas / cardiaco"},
+
+/* ---------- M9 Mercancías peligrosas ---------- */
+{m:"M9 · Mercancías peligrosas",t:"op",q:"¿En cuántas clases se clasifican las mercancías peligrosas?",o:["5","7","9","12"],c:2,fb:"Existen 9 clases de mercancías peligrosas (explosivos, gases, líquidos inflamables, sólidos inflamables, comburentes, tóxicas/infecciosas, radiactivas, corrosivas y misceláneas).",ref:"Anexo 18 / DOC 9284 / IATA DGR"},
+{m:"M9 · Mercancías peligrosas",t:"op",q:"El documento técnico de la OACI que detalla el transporte de mercancías peligrosas es:",o:["El DOC 4444","El DOC 9284 (Instrucciones Técnicas)","El Anexo 14","El DOC 8168"],c:1,fb:"El DOC 9284 (Instrucciones Técnicas) desarrolla el Anexo 18; la industria usa además la IATA DGR.",ref:"DOC 9284 / IATA DGR"},
+{m:"M9 · Mercancías peligrosas",t:"op",q:"Las baterías de litio de repuesto y power banks que lleva un pasajero deben transportarse:",o:["En el equipaje documentado","En el equipaje de mano (cabina), nunca en bodega","En el galley","Adheridas a la ventanilla"],c:1,fb:"Las baterías de litio de repuesto/power banks van en cabina (equipaje de mano), pues un incidente térmico debe poder atenderse de inmediato.",ref:"Baterías de litio / IATA DGR"},
+{m:"M9 · Mercancías peligrosas",t:"op",q:"La clase 1 de mercancías peligrosas corresponde a:",o:["Gases","Explosivos","Material radiactivo","Corrosivos"],c:1,fb:"La clase 1 son explosivos. (2: gases; 3: líquidos inflamables; 7: radiactivos; 8: corrosivos.)",ref:"Clasificación de MP"},
+{m:"M9 · Mercancías peligrosas",t:"op",q:"Un ejemplo de «mercancía peligrosa oculta» es:",o:["Una maleta de ropa","Equipo de buceo, repuestos automotrices o material de campamento sin declarar","Una laptop encendida","Una almohada de viaje"],c:1,fb:"Las MP ocultas son artículos que pueden contener peligros no evidentes (cilindros, baterías, combustibles, imanes) y deben identificarse.",ref:"Mercancías peligrosas ocultas"},
+{m:"M9 · Mercancías peligrosas",t:"op",q:"Ante un incidente con una mercancía peligrosa derramada a bordo, el sobrecargo debe:",o:["Repartirla entre los pasajeros","Informar al capitán, aislar la zona, usar el equipo de protección disponible y seguir el procedimiento del operador","Abrir un paquete para olerlo","Tirarla por una salida en vuelo"],c:1,fb:"Se informa al capitán, se aísla y contiene la zona, se usa EPP/kit de derrames y se aplica el procedimiento del operador.",ref:"Respuesta a incidentes con MP"},
+
+/* ---------- M10 Fisiología de vuelo ---------- */
+{m:"M10 · Fisiología de vuelo",t:"op",q:"A mayor altitud, la presión parcial de oxígeno disponible:",o:["Aumenta","Disminuye, elevando el riesgo de hipoxia","Permanece igual","Se vuelve tóxica"],c:1,fb:"A mayor altitud disminuye la presión parcial de oxígeno; por ello se presuriza la cabina y existe el sistema de oxígeno.",ref:"Fisiología / altitud"},
+{m:"M10 · Fisiología de vuelo",t:"op",q:"El «tiempo útil de conciencia» (TUC) a gran altitud, tras una despresurización:",o:["Aumenta con la altitud","Es muy corto, por lo que la mascarilla debe colocarse de inmediato","No existe","Es de varias horas"],c:1,fb:"El TUC se reduce drásticamente con la altitud (segundos a pocos minutos); por eso la mascarilla propia es la prioridad inmediata.",ref:"TUC / hipoxia"},
+
+/* ================= CASOS PRÁCTICOS ================= */
+{m:"Caso práctico 1 · Despresurización",t:"caso",q:"En crucero a FL350 ocurre una despresurización rápida: caen las mascarillas y hay confusión en cabina. ¿Cuál es la secuencia correcta de actuación?",o:["Recorrer la cabina ayudando a cada pasajero antes de ponerse oxígeno","Colocarse de inmediato la mascarilla más cercana, sujetarse, y una vez asegurado el oxígeno asistir a los pasajeros mientras se espera el descenso de emergencia","Ir corriendo a la cabina de mando a preguntar qué hacer","Iniciar el servicio para calmar a los pasajeros"],c:1,fb:"Oxígeno propio primero (TUC muy corto), sujetarse, luego asistir; el descenso de emergencia lo ejecuta la cabina de mando.",ref:"M7 · Despresurización"},
+{m:"Caso práctico 2 · Evacuación",t:"caso",q:"Tras un aterrizaje forzoso se ordena evacuar. Por la ventanilla observas fuego intenso del lado derecho de la aeronave. ¿Qué haces?",o:["Abres todas las salidas por igual","Bloqueas las salidas del lado derecho (con fuego) y rediriges a los pasajeros a las salidas del lado izquierdo, evaluando antes el exterior","Esperas a que el fuego se apague solo","Abres la salida más cercana al fuego para ventilar"],c:1,fb:"No se abren salidas hacia el peligro: se bloquean las del lado con fuego y se canaliza el flujo a las salidas seguras tras evaluar el exterior.",ref:"M7 · Evacuación"},
+{m:"Caso práctico 3 · Emergencia médica",t:"caso",q:"Un pasajero se desploma; no responde, no respira y no tiene pulso. Hay un DEA a bordo. ¿Cuál es la conducta correcta?",o:["Esperar al aterrizaje para no molestar a los demás","Iniciar RCP 30:2 de inmediato, solicitar el DEA y aplicarlo, pedir si hay médico a bordo e informar al capitán para coordinar desvío","Darle agua y recostarlo","Solo tomarle la presión"],c:1,fb:"Paro cardiorrespiratorio: RCP inmediata 30:2, DEA cuanto antes, solicitar personal médico a bordo e informar al capitán para el desvío.",ref:"M8 · RCP / DEA"},
+{m:"Caso práctico 4 · Vía aérea",t:"caso",q:"Durante el servicio, un pasajero adulto se lleva las manos al cuello, no puede hablar ni toser. ¿Qué haces?",o:["Le das golpes en la espalda mientras está acostado","Aplicas la maniobra de Heimlich (compresiones abdominales) estando él de pie o sentado, hasta liberar la vía aérea","Le ofreces agua para que pase el bocado","Lo dejas para que se resuelva solo"],c:1,fb:"Signo universal de asfixia con obstrucción total y paciente consciente: maniobra de Heimlich hasta liberar la obstrucción o que pierda el conocimiento (entonces RCP).",ref:"M8 · Obstrucción de vía aérea"},
+{m:"Caso práctico 5 · Batería de litio",t:"caso",q:"Un power bank en el bolsillo del asiento comienza a humear y calentarse (fuga térmica). ¿Cuál es la respuesta correcta?",o:["Guardarlo en un compartimento cerrado para sofocarlo","Combatir el fuego con extintor y luego enfriar con abundante agua u otro líquido no inflamable, usar PBE e informar al capitán","Arrojarlo por una salida en vuelo","Cubrirlo con cobijas y olvidarlo"],c:1,fb:"En fuga térmica de litio se apaga el fuego y se enfría con abundante agua/líquido no inflamable para frenar la reacción; se usa PBE y se informa al capitán. No se confina en seco (puede reignitar).",ref:"M7/M9 · Fuego de litio"},
+{m:"Caso práctico 6 · Amaraje",t:"caso",q:"El capitán informa amaraje inminente (aterrizaje en agua). ¿Qué instrucción das a los pasajeros?",o:["Inflar el chaleco salvavidas de inmediato dentro de la aeronave","Colocarse el chaleco e inflarlo SOLO al salir de la aeronave, adoptar la posición de impacto y prepararse para abordar las balsas","Quitarse el cinturón antes del impacto","Permanecer de pie cerca de las salidas"],c:1,fb:"El chaleco se coloca pero se infla al salir; posición de impacto al amarar y abordaje ordenado de balsas tras la detención.",ref:"M7 · Amaraje"},
+{m:"Caso práctico 7 · Pasajero disruptivo",t:"caso",q:"Un pasajero en estado de ebriedad alza la voz y empuja a otro. ¿Cuál es la secuencia correcta?",o:["Restringirlo de inmediato sin avisar a nadie","Desescalar verbalmente, suspender el servicio de alcohol, emitir advertencia formal, informar al capitán y, si persiste, aplicar el procedimiento de restricción y elaborar el reporte","Ignorarlo para no escalar","Cambiarlo a la fila de salida de emergencia"],c:1,fb:"Protocolo de pasajero disruptivo: desescalada, suspender alcohol, advertencia formal, informar al capitán y restringir/reportar si continúa. El capitán coordina con autoridades en tierra.",ref:"M3/M4 · Pasajero disruptivo"},
+{m:"Caso práctico 8 · Menor no acompañado",t:"caso",q:"En una escala, un menor no acompañado (UM) insiste en bajar porque cree reconocer a alguien en el pasillo. ¿Qué haces?",o:["Lo dejas bajar si parece seguro","Lo mantienes bajo tu custodia y lo entregas únicamente a la persona autorizada que se identifique conforme a la documentación del UM","Le pides que espere solo en la puerta","Lo entregas a cualquier adulto que lo reclame"],c:1,fb:"El UM nunca queda sin custodia ni se entrega a personas no autorizadas; la entrega se hace solo a quien figure y se identifique en la documentación.",ref:"M5 · Atenciones especiales / UM"},
+{m:"Caso práctico 9 · Fuego en galley",t:"caso",q:"Detectas olor a quemado y humo proveniente de un horno del galley. ¿Cuál es la actuación correcta?",o:["Abrir el horno de golpe para ver qué pasa","Cortar la energía del galley/equipo, usar el extintor adecuado (no agua en fuego eléctrico), colocarte el PBE, localizar y combatir la fuente e informar a la cabina de mando","Rociar agua de inmediato sobre el equipo energizado","Continuar el servicio y vigilar"],c:1,fb:"Se desenergiza el equipo, se usa extintor de halón (no agua en fuego eléctrico), se protege la respiración con PBE y se informa a la cabina de mando.",ref:"M6/M7 · Fuego en galley"},
+{m:"Caso práctico 10 · Mercancía peligrosa",t:"caso",q:"Al abordar, un pasajero comenta que lleva cartuchos de munición y un tanque de buceo en su equipaje de mano. ¿Qué procede?",o:["Permitirlo si los guarda en el compartimento superior","Tratarlo como mercancía peligrosa/artículo restringido: informar al capitán y al personal de tierra/autoridades, y no permitir su transporte en cabina sin cumplir la reglamentación aplicable","Pedirle que los reparta entre otros pasajeros","Confiscarlos y guardarlos en el galley"],c:1,fb:"Munición y cilindros a presión son mercancías peligrosas/artículos restringidos: se informa al capitán y autoridades y solo pueden transportarse cumpliendo la reglamentación (Anexo 18 / IATA DGR), no por decisión del pasajero.",ref:"M9 · Mercancías peligrosas"}
+];
+
+const PASS = 8.0;
+let answers = {};
+
+function start(){
+  document.getElementById('intro').classList.add('hidden');
+  const exam = document.getElementById('exam');
+  exam.classList.remove('hidden');
+  document.getElementById('submitRow').classList.remove('hidden');
+  document.getElementById('progress').style.display='block';
+
+  // Render: one card for the theory section, one for the practical cases
+  exam.innerHTML = renderSection('SECCIÓN TEÓRICA · Opción múltiple', BANK.filter(b=>b.t==='op'), 0)
+    + renderSection('CASOS PRÁCTICOS · Procedimientos', BANK.filter(b=>b.t==='caso'), BANK.filter(b=>b.t==='op').length);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderSection(title, items, offset){
+  let h=`<section class="card"><div class="secdiv"><span class="tag">${title}</span><span style="color:var(--muted);font-size:.82rem">${items.length} reactivos</span></div>`;
+  items.forEach((it,k)=>{
+    const i = offset+k;
+    h+=`<div class="q" id="q${i}">
+      <span class="mod">${it.m}</span>
+      <p class="stem"><span class="num">${i+1}.</span>${it.q}</p>
+      <div class="opts">`;
+    it.o.forEach((opt,j)=>{
+      h+=`<label class="opt" id="opt-${i}-${j}">
+        <input type="radio" name="q${i}" value="${j}" onchange="pick(${i},${j})">
+        <span>${String.fromCharCode(65+j)}) ${opt}</span></label>`;
+    });
+    h+=`</div><div class="fb" id="fb${i}"></div></div>`;
+  });
+  h+='</section>';
+  return h;
+}
+
+function pick(i,j){
+  answers[i]=j;
+  document.querySelectorAll(`#q${i} label.opt`).forEach(l=>l.classList.remove('sel'));
+  document.getElementById(`opt-${i}-${j}`).classList.add('sel');
+  const done=Object.keys(answers).length;
+  document.getElementById('progTxt').textContent=`${done} de ${BANK.length} contestadas`;
+  document.getElementById('progBar').style.width=(done/BANK.length*100)+'%';
+}
+
+function grade(){
+  const unanswered = BANK.length - Object.keys(answers).length;
+  if(unanswered>0 && !confirm(`Tienes ${unanswered} reactivo(s) sin contestar (se contarán como incorrectos). ¿Calificar de todos modos?`)) return;
+
+  let correct=0; const byMod={};
+  BANK.forEach((it,i)=>{
+    const a = answers[i];
+    const ok = a===it.c;
+    if(ok) correct++;
+    const mkey = it.m.split('·')[0].trim();
+    byMod[mkey]=byMod[mkey]||{ok:0,tot:0};
+    byMod[mkey].tot++; if(ok) byMod[mkey].ok++;
+
+    // mark options
+    document.querySelectorAll(`#q${i} label.opt`).forEach((l,j)=>{
+      l.classList.remove('sel');
+      const inp=l.querySelector('input'); inp.disabled=true;
+      if(j===it.c) l.classList.add('correct');
+      if(a!==undefined && a===j && a!==it.c) l.classList.add('wrong');
+    });
+    const fb=document.getElementById(`fb${i}`);
+    fb.className='fb show '+(ok?'good':'bad');
+    fb.innerHTML=(ok?'✔ Correcto. ':'✘ Incorrecto. La respuesta correcta es '+String.fromCharCode(65+it.c)+'. ')+it.fb+`<span class="ref">Referencia: ${it.ref}</span>`;
+  });
+
+  const score = (correct/BANK.length*10);
+  const pass = score>=PASS;
+  const res=document.getElementById('result');
+  res.classList.remove('hidden');
+  let rows='';
+  Object.keys(byMod).sort().forEach(k=>{
+    const m=byMod[k]; const pct=Math.round(m.ok/m.tot*100);
+    rows+=`<tr><td>${k}</td><td>${m.ok}/${m.tot}</td><td>${pct}%</td></tr>`;
+  });
+  res.innerHTML=`
+    <h2>Resultado del examen</h2>
+    <div class="score">${score.toFixed(1)} / 10</div>
+    <span class="verdict ${pass?'pass':'fail'}">${pass?'APROBADO':'NO APROBADO'}</span>
+    <p style="color:var(--muted);margin-top:14px">${correct} de ${BANK.length} reactivos correctos · Mínimo aprobatorio: ${PASS.toFixed(1)}</p>
+    <table><thead><tr><th>Módulo</th><th>Aciertos</th><th>%</th></tr></thead><tbody>${rows}</tbody></table>
+    <p style="margin-top:16px;color:var(--muted);font-size:.85rem">Desplázate hacia arriba para revisar la retroalimentación de cada reactivo (marcados en verde/rojo).</p>
+    <div class="actions" style="justify-content:center;margin-top:16px">
+      <button class="btn ghost" onclick="location.reload()">Realizar otro intento</button>
+    </div>`;
+  res.scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
